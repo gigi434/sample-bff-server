@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  bff-server:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "4000:4000"
+    environment:
+      - NODE_ENV=development
+      - PORT=4000
+      - GRPC_HOST=grpc-server
+      - GRPC_PORT=50051
+      - GRPC_TIMEOUT=5000
+      - GRAPHQL_INTROSPECTION=true
+      - GRAPHQL_PLAYGROUND=true
+      - LOG_LEVEL=debug
+    volumes:
+      - .:/app
+      - /app/node_modules
+    depends_on:
+      - grpc-server
+    networks:
+      - bff-network
+
+  # Placeholder for gRPC server
+  # Replace with your actual gRPC server configuration
+  grpc-server:
+    image: your-grpc-server:latest
+    ports:
+      - "50051:50051"
+    networks:
+      - bff-network
+
+networks:
+  bff-network:
+    driver: bridge

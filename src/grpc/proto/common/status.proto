@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package common;
+
+// Status represents a common status response
+message Status {
+  // Status code
+  int32 code = 1;
+  
+  // Status message
+  string message = 2;
+  
+  // Additional details
+  map<string, string> details = 3;
+}
+
+// ErrorStatus represents an error status
+message ErrorStatus {
+  // Error code
+  string code = 1;
+  
+  // Error message
+  string message = 2;
+  
+  // Field-specific errors
+  map<string, string> field_errors = 3;
+}
